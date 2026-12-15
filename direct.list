@@ -6,9 +6,8 @@ DOMAIN-SUFFIX,ikuncode.cc
 DOMAIN-SUFFIX,ccplus.site
 DOMAIN,lobby.libretro.com,DIRECT
 
-# 网易 UU。进程规则适用于本机，旁路由可匹配服务域名
+# 网易 UU 的 Windows 进程直连
 PROCESS-NAME,uu.exe
 PROCESS-NAME,uu_agent.exe
 PROCESS-NAME,uuwintun.exe
 PROCESS-NAME,uu_launcher.exe
-DOMAIN-SUFFIX,uu.163.com
