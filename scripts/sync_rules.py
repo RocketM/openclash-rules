@@ -1,4 +1,4 @@
-"""将自定义域名规则写入两份 subconverter 模板。"""
+"""将自定义域名和进程规则写入两份 subconverter 模板。"""
 
 import re
 from pathlib import Path
@@ -20,7 +20,7 @@ def render_rules(data, groups):
     lines = []
     for i, rule in enumerate(data["rules"], 1):
         if not isinstance(rule, str) or rule.count(",") != 2 or len(rule.splitlines()) != 1:
-            raise ValueError(f"第 {i} 条规则应为 类型,域名或关键词,策略组")
+            raise ValueError(f"第 {i} 条规则应为 类型,匹配内容,策略组")
         kind, value, group = (field.strip() for field in rule.split(","))
         if group not in groups:
             raise ValueError(f"第 {i} 条规则的分组在模板中不存在或名称不一致 {group!r}")
@@ -30,10 +30,12 @@ def render_rules(data, groups):
             )
         elif kind == "DOMAIN-KEYWORD":
             valid = re.fullmatch(r"[a-zA-Z0-9_.-]+", value)
+        elif kind == "PROCESS-NAME":
+            valid = re.fullmatch(r"[\w.-]+(?: +[\w.-]+)*", value)
         else:
             raise ValueError(f"第 {i} 条规则的类型不支持 {kind!r}")
         if not valid:
-            raise ValueError(f"第 {i} 条规则的域名或关键词无效 {value!r}")
+            raise ValueError(f"第 {i} 条规则的 {kind} 匹配内容无效 {value!r}")
         key = (kind, value.lower())
         if key in seen:
             raise ValueError(f"第 {i} 条规则有重复或冲突 {key}")

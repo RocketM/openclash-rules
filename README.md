@@ -16,23 +16,27 @@
     
 url后跟你的订阅链接，需要使用encodeURIComponent进行编码
 
-### 按域名指定分组
+### 自定义分流规则
 
-编辑 [custom-rules.yaml](custom-rules.yaml)，在已有的 `rules:` 下逐行追加，例如
+直连、节点选择、AI 平台和地区分组的自定义规则统一在 [custom-rules.yaml](custom-rules.yaml) 中维护。在已有的 `rules:` 下逐行追加，例如
 
 ```yaml
-  - DOMAIN-SUFFIX,muse.ai,🇺🇲 美国节点
+  - DOMAIN,login.example.com,🇺🇲 美国节点
+  - DOMAIN-SUFFIX,example.com,💬 Ai平台
+  - DOMAIN-SUFFIX,example.org,🚀 节点选择
+  - PROCESS-NAME,example.exe,🎯 全球直连
 ```
 
-- 支持 `DOMAIN`（精确域名）、`DOMAIN-SUFFIX`（含子域名）和 `DOMAIN-KEYWORD`（关键词）。分组名须与两份模板中的名称完全一致，包括旗帜和空格。也可填 `DIRECT` 或 `REJECT`。
-- 规则按文件顺序匹配。更具体的域名放在前面。自定义规则排在 `direct.list` 后、`proxy.list` 和 `ai.list` 前。清空时写 `rules: []`。
+- 支持 `DOMAIN`（精确域名）、`DOMAIN-SUFFIX`（含子域名）、`DOMAIN-KEYWORD`（关键词）和 `PROCESS-NAME`（本机进程名）。旁路由无法识别其他设备上的进程名。
+- 分组名须与两份模板中的名称完全一致，包括旗帜和空格。`🎯 全球直连` 跟随该组的当前选择，`DIRECT` 固定直连，`REJECT` 拒绝连接。
+- 两份模板都先匹配自定义规则，再匹配外部规则集。按文件顺序首次命中即生效，具体的例外放在通用规则前。清空时写 `rules: []`。
 - 提交到 `main` 后，[GitHub Actions](https://github.com/RocketM/openclash-rules/actions/workflows/sync-rules.yml) 会校验并同步 `Full.ini` 和 `Full_Proxy.ini`。等待任务成功后，用原链接重新转换并更新订阅即可。直接修改两份模板的自动生成区会被覆盖。
 - 本地生成需要 Python 3.10+ 和 PyYAML。安装 `python -m pip install PyYAML==6.0.3` 后运行 `python scripts/sync_rules.py`。
 
 # 改动说明
 1. 各个地区分组内改为手动选择节点的方式（原先为自动选择）
 2. Bilibili支持使用`🚀 手动切换`节点
-3. 支持自定义直连、代理规则（分别在 `direct.list` 和 `proxy.list`中编辑）
+3. 自定义规则由 `custom-rules.yaml` 同步到两份订阅模板
 
 # 常见的订阅失败原因
 

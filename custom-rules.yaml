@@ -1,5 +1,19 @@
 # 每行一条 Clash 规则，按顺序匹配。分组名需与两份模板完全一致。
 rules:
+  # 直连域名
+  - DOMAIN-KEYWORD,futurefab,🎯 全球直连
+  - DOMAIN-SUFFIX,right.codes,🎯 全球直连
+  - DOMAIN-SUFFIX,su8.codes,🎯 全球直连
+  - DOMAIN-SUFFIX,ikuncode.cc,🎯 全球直连
+  - DOMAIN-SUFFIX,ccplus.site,🎯 全球直连
+  - DOMAIN,lobby.libretro.com,🎯 全球直连
+
+  # 网易 UU，仅在能识别本机进程的客户端生效
+  - PROCESS-NAME,uu.exe,🎯 全球直连
+  - PROCESS-NAME,uu_agent.exe,🎯 全球直连
+  - PROCESS-NAME,uuwintun.exe,🎯 全球直连
+  - PROCESS-NAME,uu_launcher.exe,🎯 全球直连
+
   # Muse 网站、应用和云端工作环境
   - DOMAIN-SUFFIX,muse.ai,🇺🇲 美国节点
   - DOMAIN-SUFFIX,museai.com,🇺🇲 美国节点
@@ -12,3 +26,7 @@ rules:
   - DOMAIN-SUFFIX,accountscenter.meta.com,🇺🇲 美国节点
   - DOMAIN-SUFFIX,accounts.meta.com,🇺🇲 美国节点
   - DOMAIN,ep7.facebook.com,🇺🇲 美国节点
+
+  # 节点选择和 AI 平台的示例，替换域名并取消注释即可启用
+  # - DOMAIN-SUFFIX,example.org,🚀 节点选择
+  # - DOMAIN-SUFFIX,example.net,💬 Ai平台
