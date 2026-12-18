@@ -16,6 +16,19 @@
     
 url后跟你的订阅链接，需要使用encodeURIComponent进行编码
 
+### 按域名指定分组
+
+编辑 [custom-rules.yaml](custom-rules.yaml)，在已有的 `rules:` 下逐行追加，例如
+
+```yaml
+  - DOMAIN-SUFFIX,muse.ai,🇺🇲 美国节点
+```
+
+- 支持 `DOMAIN`（精确域名）、`DOMAIN-SUFFIX`（含子域名）和 `DOMAIN-KEYWORD`（关键词）。分组名须与两份模板中的名称完全一致，包括旗帜和空格。也可填 `DIRECT` 或 `REJECT`。
+- 规则按文件顺序匹配。更具体的域名放在前面。自定义规则排在 `direct.list` 后、`proxy.list` 和 `ai.list` 前。清空时写 `rules: []`。
+- 提交到 `main` 后，[GitHub Actions](https://github.com/RocketM/openclash-rules/actions/workflows/sync-rules.yml) 会校验并同步 `Full.ini` 和 `Full_Proxy.ini`。等待任务成功后，用原链接重新转换并更新订阅即可。直接修改两份模板的自动生成区会被覆盖。
+- 本地生成需要 Python 3.10+ 和 PyYAML。安装 `python -m pip install PyYAML==6.0.3` 后运行 `python scripts/sync_rules.py`。
+
 # 改动说明
 1. 各个地区分组内改为手动选择节点的方式（原先为自动选择）
 2. Bilibili支持使用`🚀 手动切换`节点

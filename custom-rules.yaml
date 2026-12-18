@@ -1,0 +1,14 @@
+# 每行一条 Clash 规则，按顺序匹配。分组名需与两份模板完全一致。
+rules:
+  # Muse 网站、应用和云端工作环境
+  - DOMAIN-SUFFIX,muse.ai,🇺🇲 美国节点
+  - DOMAIN-SUFFIX,museai.com,🇺🇲 美国节点
+  - DOMAIN-SUFFIX,meta.ai,🇺🇲 美国节点
+  - DOMAIN-SUFFIX,metaaivm.com,🇺🇲 美国节点
+  - DOMAIN-SUFFIX,ecto1.ai,🇺🇲 美国节点
+
+  # Meta 登录、账户中心和验证
+  - DOMAIN-SUFFIX,auth.meta.com,🇺🇲 美国节点
+  - DOMAIN-SUFFIX,accountscenter.meta.com,🇺🇲 美国节点
+  - DOMAIN-SUFFIX,accounts.meta.com,🇺🇲 美国节点
+  - DOMAIN,ep7.facebook.com,🇺🇲 美国节点

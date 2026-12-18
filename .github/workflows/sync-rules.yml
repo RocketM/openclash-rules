@@ -1,0 +1,40 @@
+name: 同步自定义分流规则
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - custom-rules.yaml
+      - scripts/sync_rules.py
+      - Full.ini
+      - Full_Proxy.ini
+      - .github/workflows/sync-rules.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-custom-rules
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+      - name: 校验分组并生成规则
+        run: |
+          python3 -m venv "$RUNNER_TEMP/rules"
+          "$RUNNER_TEMP/rules/bin/pip" install --only-binary=:all: PyYAML==6.0.3
+          "$RUNNER_TEMP/rules/bin/python" scripts/sync_rules.py
+      - name: 提交有变化的模板
+        run: |
+          git add -- Full.ini Full_Proxy.ini
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m '同步自定义分流规则'
+          git push origin HEAD:main
